@@ -5,18 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Undangan Majlis Aqiqah - Tuan Athea Haniya</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
     <!-- FontAwesome untuk Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --primary-color: #1b4332;       /* Deep Islamic Emerald Green */
-            --secondary-color: #f4f7f6;     /* Soft warm off-white */
-            --gold-color: #c5a880;          /* Modern Matte Gold */
-            --gold-light: #dfcbb0;          /* Light Gold Tone */
-            --text-color: #2b3e34;          /* Deep dark green-gray for rich contrast */
-            --accent-bg: #e9f0ec;           /* Light soft green tint */
+            --primary-color: #1b4332;       /* Hijau zamrud (aksen) */
+            --beige: #ede3d1;               /* Latar beige */
+            --sand: #e2d3b9;                /* Pasir */
+            --latte: #cdb592;               /* Latte */
+            --gold-color: #b08d5e;          /* Karamel */
+            --gold-dark: #8c6d3f;           /* Karamel gelap (teks) */
+            --gold-light: #dcc9a8;          /* Garisan lembut */
+            --cream: #f7f1e6;               /* Panel krim */
+            --paper: #fffdf8;               /* Kad */
+            --text-color: #4a3b28;          /* Coklat gelap */
+            --muted: #6b5638;
             --white: #ffffff;
         }
 
@@ -28,156 +33,239 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #12281d;
-            background-image: 
-                radial-gradient(var(--gold-color) 0.55px, transparent 0.55px), 
-                radial-gradient(var(--gold-color) 0.55px, #12281d 0.55px);
-            background-size: 22px 22px;
-            background-position: 0 0, 11px 11px;
+            background-color: var(--beige);
             color: var(--text-color);
             line-height: 1.6;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
-            padding: 20px 0;
+            padding: 40px 0 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Gerbang berlapis di latar (ikut Backdrop A) */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-arch {
+            position: absolute;
+            bottom: -10vh;
+        }
+
+        .bg-arch.left {
+            left: -14vw;
+            width: max(260px, 46vw);
+            height: 88vh;
+            background: var(--latte);
+            border-radius: 999px 999px 0 0;
+        }
+
+        .bg-arch.right {
+            right: -16vw;
+            width: max(300px, 54vw);
+            height: 100vh;
+            background: var(--sand);
+            border-radius: 999px 999px 0 0;
+        }
+
+        .bg-sun {
+            position: absolute;
+            top: 6vh;
+            right: 12vw;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gold-color);
+        }
+
+        .bg-dot {
+            position: absolute;
+            left: 8vw;
+            bottom: 14vh;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-color);
         }
 
         .container {
             width: 100%;
             max-width: 480px;
-            background: var(--white);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: var(--cream);
+            box-shadow: 0 24px 50px rgba(92, 74, 50, 0.18);
             overflow: hidden;
             position: relative;
-            border-radius: 16px;
-            border: 2px solid var(--gold-color);
+            z-index: 1;
+            border-radius: 240px 240px 18px 18px;
         }
 
-        /* Decorative Islamic Arch Motif Header */
-        .header-section {
-            background: linear-gradient(135deg, rgba(27, 67, 50, 0.95), rgba(8, 28, 20, 0.98)), 
-                        url('https://images.unsplash.com/photo-1592136184798-ca0d8e17643a?q=80&w=870&auto=format&fit=crop') center/cover;
-            color: var(--white);
-            text-align: center;
-            padding: 50px 25px 40px 25px;
-            position: relative;
-            border-bottom: 3px solid var(--gold-color);
-        }
-
-        /* Geometric corner ornaments simulation */
-        .header-section::before, .header-section::after {
-            content: '✦';
+        /* Garisan gerbang dalam */
+        .container::before {
+            content: '';
             position: absolute;
-            color: var(--gold-color);
-            font-size: 1.2rem;
-            top: 15px;
+            inset: 12px;
+            border: 1.5px solid var(--gold-color);
+            border-radius: 228px 228px 10px 10px;
+            pointer-events: none;
         }
-        .header-section::before { left: 20px; }
-        .header-section::after { right: 20px; }
+
+        /* Header */
+        .header-section {
+            text-align: center;
+            padding: 120px 34px 30px;
+            position: relative;
+        }
 
         .header-section h3 {
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 4px;
-            margin-bottom: 12px;
-            font-weight: 600;
-            color: var(--gold-color);
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--muted);
         }
 
         .header-section h1 {
+            font-weight: 400;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 22px;
+        }
+
+        .header-section h1 .h-small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .header-section h1 .h-big {
+            display: block;
             font-family: 'Playfair Display', serif;
-            font-size: 1.9rem;
-            margin-bottom: 15px;
-            color: var(--white);
-            line-height: 1.3;
+            font-style: italic;
+            font-size: 4.4rem;
+            line-height: 1;
+        }
+
+        .header-section h1 .h-sub {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 14px;
         }
 
         .header-section p {
-            font-size: 0.88rem;
-            color: #d8e2dc;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--gold-dark);
             font-style: italic;
-            border-top: 1px dashed rgba(197, 168, 128, 0.4);
-            border-bottom: 1px dashed rgba(197, 168, 128, 0.4);
-            padding: 10px 0;
-            margin-top: 10px;
+            padding: 18px 0 0;
+            position: relative;
+        }
+
+        .header-section p::before {
+            content: '';
+            display: block;
+            width: 2px;
+            height: 44px;
+            background: var(--gold-color);
+            margin: 0 auto 18px;
         }
 
         /* Content Section */
         .content-section {
-            padding: 35px 25px;
+            padding: 20px 26px 40px;
             text-align: center;
-            background: #fffefb;
             position: relative;
         }
 
         .bismillah {
             font-family: 'Amiri', serif;
-            font-size: 2rem;
-            margin-bottom: 15px;
+            font-size: 1.9rem;
+            margin-bottom: 14px;
             color: var(--primary-color);
             font-weight: 700;
-            text-shadow: 0 1px 2px rgba(197, 168, 128, 0.3);
         }
 
         .invitation-text {
             font-size: 0.9rem;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             color: var(--text-color);
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
-        /* Elegant Frame Box around Baby's Name */
+        /* Nama anak */
         .name-wrapper {
-            border: 1.5px solid var(--gold-light);
-            background: linear-gradient(to bottom, #ffffff, var(--secondary-color));
-            border-radius: 12px;
-            padding: 15px 10px;
-            margin: 20px 0;
-            box-shadow: inset 0 0 10px rgba(197, 168, 128, 0.1);
+            margin: 18px 0 28px;
+            padding: 6px 0;
         }
 
         .child-name-section {
             font-family: 'Great Vibes', cursive;
-            font-size: 2.5rem;
-            color: var(--primary-color);
+            font-size: 3.1rem;
+            color: var(--gold-dark);
             line-height: 1.1;
-            text-shadow: 1px 1px 2px rgba(197, 168, 128, 0.2);
         }
 
         .child-name-subtitle {
             font-family: 'Poppins', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
+            font-size: 0.76rem;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            color: #8a8a8a;
-            margin-top: 6px;
+            color: var(--muted);
+            margin-top: 8px;
         }
 
-        /* Event Details Card with Modern Outline */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto 26px;
+        }
+
+        .divider span {
+            width: 60px;
+            height: 1.5px;
+            background: var(--gold-color);
+        }
+
+        .divider i {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-color);
+            transform: rotate(45deg);
+        }
+
+        /* Event Card */
         .event-card {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 25px 20px;
-            margin-bottom: 25px;
+            background: var(--paper);
+            border-radius: 120px 120px 18px 18px;
+            padding: 46px 22px 28px;
+            margin-bottom: 24px;
             border: 1px solid var(--gold-light);
-            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.05);
+            box-shadow: 0 10px 24px rgba(92, 74, 50, 0.07);
             position: relative;
         }
 
-        .event-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 40px;
-            height: 3px;
-            background: var(--gold-color);
-            border-radius: 2px;
-        }
-
         .event-item {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .event-item:last-child {
@@ -185,24 +273,23 @@
         }
 
         .event-item i {
-            font-size: 1.1rem;
-            color: var(--white);
-            background: var(--primary-color);
-            width: 36px;
-            height: 36px;
-            line-height: 36px;
+            font-size: 1rem;
+            color: var(--primary-color);
+            background: var(--cream);
+            width: 40px;
+            height: 40px;
+            line-height: 38px;
             border-radius: 50%;
             margin-bottom: 8px;
-            box-shadow: 0 4px 10px rgba(27, 67, 50, 0.2);
-            border: 1px solid var(--gold-color);
+            border: 1.5px solid var(--primary-color);
         }
 
         .event-item h4 {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
-            color: var(--gold-color);
-            letter-spacing: 2px;
-            margin-bottom: 4px;
+            color: var(--gold-dark);
+            letter-spacing: 3px;
+            margin-bottom: 6px;
             font-weight: 600;
         }
 
@@ -211,6 +298,16 @@
             font-weight: 500;
             color: var(--text-color);
             margin-bottom: 12px;
+        }
+
+        .event-item p.date-pill {
+            display: inline-block;
+            padding: 8px 22px;
+            border: 1.5px solid var(--primary-color);
+            border-radius: 999px;
+            color: var(--primary-color);
+            font-weight: 600;
+            letter-spacing: 1.5px;
         }
 
         /* Buttons */
@@ -227,61 +324,80 @@
             justify-content: center;
             gap: 8px;
             padding: 12px 18px;
-            border-radius: 50px;
+            min-height: 46px;
+            border-radius: 999px;
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 500;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
             flex: 1;
         }
 
         .btn-map {
             background-color: var(--primary-color);
-            color: white;
-            border: 1px solid var(--primary-color);
+            color: var(--cream);
+            border: 1.5px solid var(--primary-color);
         }
 
         .btn-waze {
-            background-color: var(--white);
+            background-color: transparent;
             color: var(--primary-color);
-            border: 1px solid var(--primary-color);
+            border: 1.5px solid var(--primary-color);
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(27, 67, 50, 0.2);
+            box-shadow: 0 6px 15px rgba(27, 67, 50, 0.18);
         }
 
         .btn-waze:hover {
-            background-color: var(--accent-bg);
+            background-color: var(--paper);
+        }
+
+        /* Ornamen berpintal (ikut Backdrop A) */
+        .flourish {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 14px;
+            margin-top: 26px;
+        }
+
+        .flourish svg {
+            width: 56px;
+            height: 128px;
+        }
+
+        .flourish svg.mirror {
+            transform: scaleX(-1);
         }
 
         /* RSVP Section */
         .rsvp-section {
-            background: var(--secondary-color);
-            padding: 35px 25px;
-            border-top: 2px solid var(--gold-light);
+            background: var(--sand);
+            padding: 40px 26px;
             text-align: left;
             position: relative;
+            border-radius: 140px 140px 0 0;
+            margin: 0 10px;
         }
 
         .rsvp-section h3 {
             text-align: center;
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 2rem;
+            margin: 14px 0 16px;
             color: var(--primary-color);
         }
 
         .rsvp-message {
-            background: rgba(255, 255, 255, 0.94);
+            background: var(--paper);
             border: 1px solid var(--gold-light);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 18px 16px;
             text-align: center;
             margin-bottom: 22px;
-            box-shadow: 0 4px 12px rgba(27, 67, 50, 0.04);
         }
 
         .rsvp-message p {
@@ -299,6 +415,77 @@
             color: var(--primary-color);
         }
 
+        .sesi-info {
+            background: var(--paper);
+            border: 1px solid var(--gold-light);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-bottom: 24px;
+        }
+
+        .sesi-info h4 {
+            text-align: center;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .sesi-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 0 auto 14px;
+            width: fit-content;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .sesi-list li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .sesi-list li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 0.62em;
+            width: 7px;
+            height: 7px;
+            background: var(--gold-color);
+            transform: rotate(45deg);
+        }
+
+        .sesi-masa {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .sesi-fcfs {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--sand);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .sesi-fcfs i {
+            color: var(--gold-dark);
+            margin-top: 3px;
+        }
+
+        .sesi-fcfs strong {
+            color: var(--primary-color);
+        }
+
         .form-group {
             margin-bottom: 16px;
         }
@@ -307,64 +494,66 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             margin-bottom: 6px;
             font-weight: 600;
             color: var(--primary-color);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
         .form-group label i {
-            color: var(--gold-color);
+            color: var(--gold-dark);
         }
 
         .form-hint {
             font-size: 0.72rem;
-            color: #8a8a8a;
+            color: var(--muted);
             margin-top: 6px;
             font-style: italic;
             min-height: 1em;
         }
 
         .form-hint.full {
-            color: #b0413e;
+            color: #a03a37;
             font-style: normal;
             font-weight: 600;
         }
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 11px 14px;
-            border: 1px solid var(--gold-light);
-            border-radius: 8px;
+            padding: 12px 16px;
+            border: 1px solid var(--latte);
+            border-radius: 12px;
             font-family: 'Poppins', sans-serif;
             font-size: 0.9rem;
             color: var(--text-color);
-            background: var(--white);
+            background: var(--paper);
             transition: all 0.3s ease;
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.2);
+            box-shadow: 0 0 0 3px rgba(176, 141, 94, 0.25);
         }
 
         .btn-submit {
             width: 100%;
-            background: linear-gradient(135deg, var(--primary-color), #081c14);
-            color: white;
-            border: 1px solid var(--gold-color);
-            padding: 13px;
-            border-radius: 8px;
+            background: var(--primary-color);
+            color: var(--cream);
+            border: none;
+            padding: 14px;
+            min-height: 48px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
-            margin-top: 5px;
-            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.2);
+            margin-top: 6px;
+            box-shadow: 0 6px 16px rgba(27, 67, 50, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -383,17 +572,16 @@
             gap: 10px;
             margin-top: 18px;
             padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.94);
+            background: var(--paper);
             border: 1px solid var(--gold-light);
-            border-radius: 12px;
+            border-radius: 16px;
             font-size: 0.8rem;
             color: var(--text-color);
             text-align: center;
-            box-shadow: 0 4px 12px rgba(27, 67, 50, 0.04);
         }
 
         .rsvp-note i {
-            color: var(--gold-color);
+            color: var(--gold-dark);
             font-size: 1rem;
             flex-shrink: 0;
         }
@@ -401,13 +589,13 @@
         /* Footer */
         .footer {
             text-align: center;
-            padding: 20px;
+            padding: 22px 20px;
             font-size: 0.75rem;
-            background: #183325;
-            color: #d8e2dc;
-            border-top: 1px solid var(--gold-color);
+            background: var(--primary-color);
+            color: var(--cream);
+            margin: 0 10px 10px;
+            border-radius: 0 0 12px 12px;
         }
-
 
         /* Music Button */
         .music-toggle {
@@ -415,15 +603,15 @@
             right: 18px;
             bottom: 18px;
             z-index: 1000;
-            border: 1px solid var(--gold-color);
+            border: 1.5px solid var(--gold-color);
             background: var(--primary-color);
-            color: white;
-            border-radius: 50px;
-            padding: 10px 14px;
+            color: var(--cream);
+            border-radius: 999px;
+            padding: 11px 16px;
             font-family: 'Poppins', sans-serif;
             font-size: 0.78rem;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            box-shadow: 0 6px 16px rgba(27, 67, 50, 0.3);
             display: flex;
             align-items: center;
             gap: 7px;
@@ -433,25 +621,24 @@
             animation: musicPulse 1.5s infinite;
         }
 
+        /* Welcome Overlay */
         #welcomeOverlay {
             position: fixed;
             inset: 0;
             z-index: 99999;
-
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
-
-            background:
-                radial-gradient(circle at 50% 15%, rgba(197, 168, 128, 0.16), transparent 55%),
-                radial-gradient(circle at 50% 30%, rgba(27, 67, 50, 0.75), rgba(6, 16, 11, 0.94));
-            backdrop-filter: blur(10px) saturate(120%);
-            -webkit-backdrop-filter: blur(10px) saturate(120%);
-
+            background: var(--beige);
+            overflow: hidden;
             opacity: 1;
             transition: opacity 0.5s ease;
             animation: overlayIn 0.7s ease both;
+        }
+
+        #welcomeOverlay .bg-decor {
+            position: absolute;
         }
 
         #welcomeOverlay.overlay-hidden {
@@ -463,49 +650,28 @@
             width: 100%;
             max-width: 340px;
             position: relative;
-
-            background: linear-gradient(165deg, #ffffff 0%, #fbf7f0 100%);
+            z-index: 1;
+            background: var(--cream);
             color: var(--text-color);
-
-            border-radius: 22px;
-            padding: 38px 26px 30px;
-
+            border-radius: 170px 170px 20px 20px;
+            padding: 64px 26px 30px;
             text-align: center;
-
-            border: 1px solid var(--gold-light);
-            box-shadow:
-                0 25px 60px rgba(0, 0, 0, 0.45),
-                0 0 0 6px rgba(255, 255, 255, 0.05),
-                inset 0 0 0 1px rgba(197, 168, 128, 0.25);
-
+            box-shadow: 0 24px 50px rgba(92, 74, 50, 0.22);
             animation: contentPopIn 0.7s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
 
-        .welcome-content::before,
-        .welcome-content::after {
-            content: '✦';
-            position: absolute;
-            top: 14px;
-            color: var(--gold-color);
-            font-size: 1rem;
-            opacity: 0.8;
-        }
-
-        .welcome-content::before { left: 16px; }
-        .welcome-content::after { right: 16px; }
-
         .welcome-frame {
             position: absolute;
-            inset: 8px;
-            border: 1px solid rgba(197, 168, 128, 0.45);
-            border-radius: 16px;
+            inset: 10px;
+            border: 1.5px solid var(--gold-color);
+            border-radius: 160px 160px 12px 12px;
             pointer-events: none;
         }
 
         .welcome-bismillah {
             font-family: 'Amiri', serif;
-            font-size: 1.3rem;
-            color: var(--gold-color);
+            font-size: 1.25rem;
+            color: var(--primary-color);
             margin-bottom: 14px;
             opacity: 0;
             animation: fadeUp 0.6s 0.3s ease both;
@@ -513,18 +679,16 @@
 
         .welcome-icon-ring {
             position: relative;
-            width: 66px;
-            height: 66px;
+            width: 104px;
+            height: 104px;
             margin: 0 auto 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), #081c14);
-            border: 1px solid var(--gold-color);
-            box-shadow: 0 8px 18px rgba(27, 67, 50, 0.35);
-            color: var(--gold-light);
-            font-size: 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--gold-color);
+            box-shadow: 0 8px 18px rgba(92, 74, 50, 0.18);
             opacity: 0;
             animation: fadeUp 0.6s 0.4s ease both;
         }
@@ -544,32 +708,54 @@
             animation-delay: 1.3s;
         }
 
+        .welcome-icon-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+        }
+
         .welcome-eyebrow {
             font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 600;
-            color: var(--gold-color);
-            margin-bottom: 8px;
+            letter-spacing: 4px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 6px;
             opacity: 0;
             animation: fadeUp 0.6s 0.5s ease both;
         }
 
         .welcome-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            line-height: 1.4;
             color: var(--primary-color);
             margin-bottom: 16px;
             opacity: 0;
             animation: fadeUp 0.6s 0.6s ease both;
         }
 
+        .welcome-title .h-big {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 3rem;
+            line-height: 1.05;
+        }
+
+        .welcome-title .h-sub {
+            display: block;
+            font-size: 0.66rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
         .welcome-divider {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             opacity: 0;
             animation: fadeUp 0.6s 0.7s ease both;
         }
@@ -577,27 +763,22 @@
         .welcome-divider::before,
         .welcome-divider::after {
             content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-light));
-        }
-
-        .welcome-divider::after {
-            background: linear-gradient(90deg, var(--gold-light), transparent);
+            width: 50px;
+            height: 1.5px;
+            background: var(--gold-color);
         }
 
         .welcome-divider i {
             color: var(--gold-color);
-            font-size: 0.65rem;
+            font-size: 0.6rem;
         }
 
         .welcome-subtitle {
             font-family: 'Great Vibes', cursive;
-            font-size: 2.1rem;
+            font-size: 2.3rem;
             line-height: 1.15;
-            color: var(--primary-color);
-            margin-bottom: 26px;
-            text-shadow: 1px 1px 2px rgba(197, 168, 128, 0.25);
+            color: var(--gold-dark);
+            margin-bottom: 24px;
             opacity: 0;
             animation: fadeUp 0.6s 0.8s ease both;
         }
@@ -605,46 +786,34 @@
         .welcome-subtitle span {
             display: block;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1px;
+            font-size: 0.68rem;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: #8a8a8a;
-            margin-top: 2px;
+            color: var(--muted);
+            margin-top: 4px;
         }
 
         #openInvitationBtn {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(
-                135deg,
-                var(--primary-color),
-                #081c14
-            );
-
-            color: white;
-            border: 1px solid var(--gold-color);
-
-            border-radius: 50px;
-
+            background: var(--primary-color);
+            color: var(--cream);
+            border: none;
+            border-radius: 999px;
             padding: 15px 24px;
-
+            min-height: 50px;
             cursor: pointer;
-
             width: 100%;
-
             font-family: 'Poppins', sans-serif;
             font-size: 0.9rem;
             font-weight: 600;
             letter-spacing: 0.5px;
-
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-
-            box-shadow: 0 10px 24px rgba(27, 67, 50, 0.35);
+            box-shadow: 0 10px 22px rgba(27, 67, 50, 0.3);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
-
             opacity: 0;
             animation: fadeUp 0.6s 0.9s ease both;
         }
@@ -656,20 +825,20 @@
             left: -60%;
             width: 40%;
             height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.22), transparent);
             transform: skewX(-20deg);
             animation: btnShine 3s ease-in-out infinite;
         }
 
         #openInvitationBtn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(27, 67, 50, 0.45);
+            box-shadow: 0 14px 28px rgba(27, 67, 50, 0.38);
         }
 
         .welcome-hint {
             margin-top: 14px;
             font-size: 0.72rem;
-            color: #9a9a9a;
+            color: var(--muted);
             letter-spacing: 0.3px;
             opacity: 0;
             animation: fadeUp 0.6s 1s ease both;
@@ -707,6 +876,14 @@
         }
 
         @media (max-width: 520px) {
+            body {
+                padding: 24px 12px 30px;
+            }
+
+            .header-section h1 .h-big {
+                font-size: 3.8rem;
+            }
+
             .music-toggle {
                 right: 12px;
                 bottom: 12px;
@@ -726,7 +903,8 @@
             .welcome-subtitle,
             #openInvitationBtn,
             #openInvitationBtn::before,
-            .welcome-hint {
+            .welcome-hint,
+            .container {
                 animation: none !important;
                 opacity: 1 !important;
             }
@@ -744,8 +922,22 @@
     </style>
 </head>
 <body>
+    <!-- Latar gerbang berlapis -->
+    <div class="bg-decor" aria-hidden="true">
+        <div class="bg-arch left"></div>
+        <div class="bg-arch right"></div>
+        <div class="bg-sun"></div>
+        <div class="bg-dot"></div>
+    </div>
+
     <!-- Welcome Overlay -->
     <div id="welcomeOverlay">
+        <div class="bg-decor" aria-hidden="true">
+            <div class="bg-arch left"></div>
+            <div class="bg-arch right"></div>
+            <div class="bg-sun"></div>
+            <div class="bg-dot"></div>
+        </div>
 
         <div class="welcome-content">
             <div class="welcome-frame"></div>
@@ -753,20 +945,20 @@
             <div class="welcome-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
             <div class="welcome-icon-ring">
-                <i class="fa-solid fa-baby"></i>
+                <img src="data:image/webp;base64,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" alt="Muka comel anak perempuan">
             </div>
 
-            <div class="welcome-eyebrow">Anda Dijemput Hadir</div>
+            <div class="welcome-eyebrow">Anda Dijemput ke Majlis</div>
 
             <div class="welcome-title">
-               Majlis Aqiqah, Kesyukuran &amp; Doa Selamat
+                <span class="h-big">Aqiqah</span>
+                <span class="h-sub">Kesyukuran &amp; Doa Selamat</span>
             </div>
 
             <div class="welcome-divider"><i class="fa-solid fa-gem"></i></div>
 
             <div class="welcome-subtitle">
                 Tuan Athea Haniya
-                <span>Binti Tuan Muhammad Hanif</span>
             </div>
 
             <button id="openInvitationBtn">
@@ -790,7 +982,7 @@
         <!-- Header -->
         <div class="header-section">
             <h3>Undangan Majlis</h3>
-            <h1>Majlis Aqiqah, Kesyukuran & Doa Selamat</h1>
+            <h1><span class="h-big">Aqiqah</span><span class="h-sub">Kesyukuran &amp; Doa Selamat</span></h1>
             <p>"Intan emas penyeri mahkota,<br>Bersinar indah delima sakti,<br>Puteri bunga cahaya mata,<br>Penyinar resah si jantung hati"</p>
         </div>
 
@@ -806,12 +998,14 @@
                 <div class="child-name-subtitle">Binti Tuan Muhammad Hanif</div>
             </div>
 
+            <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
             <!-- Event Card (Tarikh, Masa, Lokasi) -->
             <div class="event-card">
                 <div class="event-item">
                     <i class="fa-solid fa-calendar-days"></i>
                     <h4>Tarikh</h4>
-                    <p>Sabtu, 23 Januari 2027</p>
+                    <p class="date-pill">Sabtu, 23 Januari 2027</p>
                 </div>
                 <div class="event-item">
                     <i class="fa-solid fa-clock"></i>
@@ -835,6 +1029,12 @@
                     <i class="fa-brands fa-waze"></i> Waze
                 </a>
             </div>
+
+            <!-- Ornamen berpintal -->
+            <div class="flourish">
+                <svg viewBox="-125 -600 275 625" aria-hidden="true"><g fill="none" stroke="#8c6d3f" stroke-width="5" stroke-linecap="round"><path d="M0 0 C 0 -120 130 -170 130 -280 C 130 -370 40 -390 18 -330 C 4 -290 52 -268 74 -298"/><path d="M0 0 C -10 -80 -100 -110 -110 -190 C -118 -250 -64 -268 -48 -234 C -38 -212 -60 -196 -74 -208"/><path d="M130 -280 C 140 -400 72 -460 84 -580"/></g><g fill="#b08d5e"><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(84 -580) rotate(10) scale(1.1)"/><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(96 -165) rotate(55)"/><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(-70 -110) rotate(-55)"/><circle cx="0" cy="12" r="8"/><circle cx="40" cy="-210" r="6"/><circle cx="-112" cy="-60" r="6"/></g></svg>
+                <svg class="mirror" viewBox="-125 -600 275 625" aria-hidden="true"><g fill="none" stroke="#8c6d3f" stroke-width="5" stroke-linecap="round"><path d="M0 0 C 0 -120 130 -170 130 -280 C 130 -370 40 -390 18 -330 C 4 -290 52 -268 74 -298"/><path d="M0 0 C -10 -80 -100 -110 -110 -190 C -118 -250 -64 -268 -48 -234 C -38 -212 -60 -196 -74 -208"/><path d="M130 -280 C 140 -400 72 -460 84 -580"/></g><g fill="#b08d5e"><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(84 -580) rotate(10) scale(1.1)"/><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(96 -165) rotate(55)"/><path d="M0 0 q11 -18 0 -40 q-11 22 0 40 z" transform="translate(-70 -110) rotate(-55)"/><circle cx="0" cy="12" r="8"/><circle cx="40" cy="-210" r="6"/><circle cx="-112" cy="-60" r="6"/></g></svg>
+            </div>
         </div>
 
         <!-- RSVP Section -->
@@ -849,6 +1049,19 @@
                 </p>
             </div>
             
+            <div class="sesi-info">
+                <h4>Sesi Kehadiran</h4>
+                <ul class="sesi-list">
+                    <li><span class="sesi-masa">11:00 Pagi – 1:00 Petang</span>: Keluarga sahaja</li>
+                    <li><span class="sesi-masa">1:00 – 3:00 Petang</span></li>
+                    <li><span class="sesi-masa">3:00 – 5:00 Petang</span></li>
+                </ul>
+                <p class="sesi-fcfs">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <span>Tempat bagi setiap sesi adalah terhad dan berdasarkan <strong>siapa cepat, dia dapat</strong> (<em>first come, first served</em>). Sesi yang telah penuh tidak akan dipaparkan dalam pilihan.</span>
+                </p>
+            </div>
+
             <form id="rsvpForm" onsubmit="handleRSVP(event)">
                 <div class="form-group">
                     <label for="nama">
